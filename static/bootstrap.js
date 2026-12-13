@@ -1,0 +1,4 @@
+let pending=Promise.resolve();
+async function api(path,data){const r=await fetch(path,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await r.json();if(!r.ok)throw Error(result.error||'Request failed');return result;}
+function queueSave(path,data){const snapshot=JSON.parse(JSON.stringify(data));pending=pending.catch(()=>{}).then(()=>api(path,snapshot));pending.catch(e=>alert('Database save failed: '+e.message+' — retry before leaving.'));return pending;}
+(async()=>{try{window.workspace=await api('/api/workspace');for(const name of ['app.js','profile.js','auth.js'])await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/static/'+name;s.onload=resolve;s.onerror=reject;document.body.append(s)})}catch(e){alert('Cannot load CareerTrack: '+e.message)}})();

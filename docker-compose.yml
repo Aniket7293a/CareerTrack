@@ -1,0 +1,65 @@
+services:
+  postgres:
+    container_name: careertrack-db
+    image: postgres:16-alpine
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: careertrack
+
+    volumes:
+      - careertrack-data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d careertrack"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - careertrack-network
+
+  backend:
+    container_name: careertrack-app
+    build: .
+    restart: unless-stopped
+
+    ports:
+      - "5000:5000"
+
+    environment:
+      DATABASE_URL: postgresql://admin:admin@postgres:5432/careertrack
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+      COOKIE_SECURE: "0"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    command: sh -c "flask --app app init-db && python app.py"
+
+    networks:
+      - careertrack-network
+
+
+  adminer:
+    container_name: careertrack-adminer
+    image: adminer:latest
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    depends_on:
+      - postgres
+
+    networks:
+      - careertrack-network
+volumes:
+  careertrack-data:
+
+networks:
+  careertrack-network:
+    driver: bridge
