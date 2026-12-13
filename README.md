@@ -1,4 +1,4 @@
-# ğŸš€ CareerTrack v2.0 â€” Job Application Tracker
+# íº€ CareerTrack v2.0 â€” Job Application Tracker
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![Flask](https://img.shields.io/badge/Flask-Backend-black)
@@ -7,12 +7,12 @@
 
 CareerTrack is a full-stack job application tracker designed to help users manage job applications, track interviews and monitor their career progress.
 
-This project was built as part of my **#90DaysOfDevOps** learning journey.
+Built as part of my **#90DaysOfDevOps** learning journey.
 
 ## âœ¨ Features
 
 - User registration and login
-- Add, edit and delete job applications
+- Job application management
 - Interactive dashboard and analytics
 - Kanban board and interview calendar
 - Profile and skills management
@@ -20,7 +20,7 @@ This project was built as part of my **#90DaysOfDevOps** learning journey.
 - Persistent PostgreSQL storage
 - Dockerized application
 
-## ğŸ› ï¸ Tech Stack
+## í» ï¸ Tech Stack
 
 | Component | Technology |
 |---|---|
@@ -31,19 +31,25 @@ This project was built as part of my **#90DaysOfDevOps** learning journey.
 | Orchestration | Docker Compose |
 | Database Management | Adminer (Optional) |
 
-## ğŸ—ï¸ Architecture
+## í¿—ï¸ Project Architecture
 
 ![Architecture](images/architecture.png)
 
-## ğŸ“¸ Screenshots
+## í³¸ Application Screenshots
 
 ### Dashboard
-![Dashboard](images/dashboard.webp)
 
-### Analytics
-![Analytics](images/analytics.webp)
+![Dashboard](images/dashboard.png)
 
-## ğŸš€ Getting Started
+### Login Page
+
+![Login](images/login.png)
+
+### Sign Up Page
+
+![Sign Up](images/signup.png)
+
+## íº€ Getting Started
 
 ### Prerequisites
 
@@ -54,8 +60,8 @@ This project was built as part of my **#90DaysOfDevOps** learning journey.
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/Aniket7293a/CareerTrack.git
+cd CareerTrack
 ```
 
 ### 2. Configure environment variables
@@ -70,9 +76,9 @@ Generate a secret key:
 docker run --rm python:3.12-slim python -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-Replace the `SECRET_KEY` value in your `.env` file with the generated key.
+Update `SECRET_KEY` in your `.env` file.
 
-### 3. Build and run
+### 3. Build and start the application
 
 ```bash
 docker compose up -d --build
@@ -84,7 +90,7 @@ docker compose up -d --build
 |---|---|
 | CareerTrack | http://localhost:5000 |
 | Health Check | http://localhost:5000/health |
-| Adminer (if enabled) | http://localhost:8080 |
+| Adminer (Optional) | http://localhost:8080 |
 
 ### 5. Stop the application
 
@@ -94,12 +100,16 @@ docker compose down
 
 Database data is preserved using a Docker named volume.
 
-## ğŸ“‚ Project Structure
+## í³‚ Project Structure
 
 ```text
 CareerTrack/
-â”œâ”€â”€ static/
 â”œâ”€â”€ images/
+â”‚   â”œâ”€â”€ architecture.png
+â”‚   â”œâ”€â”€ dashboard.png
+â”‚   â”œâ”€â”€ login.png
+â”‚   â””â”€â”€ signup.png
+â”œâ”€â”€ static/
 â”œâ”€â”€ app.py
 â”œâ”€â”€ schema.sql
 â”œâ”€â”€ requirements.txt
@@ -111,21 +121,21 @@ CareerTrack/
 â””â”€â”€ README.md
 ```
 
-## ğŸ’¡ DevOps Learning Outcomes
+## í²¡ DevOps Learning Outcomes
 
-- Containerizing a full-stack application
+- Dockerizing a full-stack application
 - Multi-container orchestration
 - Docker networking and service discovery
 - Persistent volumes
 - Environment variable management
-- Container health checks and dependencies
+- Container health checks
 
-## ğŸ”’ Security Note
+## í´’ Security
 
-Never commit your `.env` file to GitHub.
+Never commit your `.env` file.
 Default database credentials are for local development only.
 
-## ğŸ‘¨â€ğŸ’» Author
+## í±¨â€í²» Author
 
 **Aniket Amode**
 
@@ -135,3 +145,4 @@ Default database credentials are for local development only.
 ---
 
 â­ If you find this project useful, consider giving it a star!
+
